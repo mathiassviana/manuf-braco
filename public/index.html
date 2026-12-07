@@ -1,0 +1,814 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENAI | Manufatura Digital — Projeto Braço Robótico</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'deep-black': '#0A0B0E',
+            'graphite': '#14171D',
+            'graphite-elevated': '#1C2029',
+            'ice-white': '#F4F6F9',
+            'pure-white': '#FFFFFF',
+            'industrial-red': '#DC2626',
+            'crimson-glow': '#EF4444',
+            'crimson-dark': '#B91C1C',
+            'metallic-gray': '#A1A8B3',
+            'slate-ink': '#374151',
+            'hairline-dark': '#262B36',
+            'hairline-light': '#DCE1EA',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-xl': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '700' }],
+            'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .blueprint-dark {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .blueprint-light {
+      background-image:
+        linear-gradient(to right, rgba(10, 11, 14, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 11, 14, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+  <link rel="stylesheet" href="/css/chat.css">
+  <script>
+    // Se uma imagem local ainda não existir em public/images/, mostra um quadro com o nome do arquivo esperado.
+    document.addEventListener('error', function (e) {
+      var img = e.target;
+      if (!(img instanceof HTMLImageElement) || img.dataset.missing) return;
+      var name = (img.getAttribute('src') || '').split('/').pop();
+      if (!name) return;
+      img.dataset.missing = '1';
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#1b2233"/>' +
+        '<rect x="12" y="12" width="776" height="476" fill="none" stroke="#7fa7d9" stroke-dasharray="10 8" stroke-width="2"/>' +
+        '<text x="50%" y="46%" fill="#c9d6ea" font-family="monospace" font-size="26" text-anchor="middle">Imagem pendente</text>' +
+        '<text x="50%" y="56%" fill="#7fa7d9" font-family="monospace" font-size="20" text-anchor="middle">public/images/' + name + '</text></svg>';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }, true);
+  </script>
+</head>
+<body id="topo" class="bg-deep-black text-pure-white font-body antialiased selection:bg-industrial-red selection:text-pure-white">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Cabeçalho Fixo -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-deep-black/90 backdrop-blur-xl border-b border-hairline-dark">
+      <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-4">
+        <a href="#topo" class="flex items-center gap-3 shrink-0">
+          <span class="px-2.5 py-1 rounded bg-industrial-red text-pure-white font-display text-label-lg tracking-wider">SENAI</span>
+          <span class="font-mono text-label-sm text-metallic-gray tracking-wider hidden sm:inline">| Manufatura Digital</span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-6">
+          <a href="#sobre" class="font-label text-label-lg text-metallic-gray hover:text-pure-white transition-colors">Sobre</a>
+          <a href="#funcionamento" class="font-label text-label-lg text-metallic-gray hover:text-pure-white transition-colors">Funcionamento</a>
+          <a href="#componentes" class="font-label text-label-lg text-metallic-gray hover:text-pure-white transition-colors">Componentes</a>
+          <a href="#etapas" class="font-label text-label-lg text-metallic-gray hover:text-pure-white transition-colors">Etapas</a>
+          <a href="#galeria" class="font-label text-label-lg text-metallic-gray hover:text-pure-white transition-colors">Galeria</a>
+          <a href="#industria" class="font-label text-label-lg text-metallic-gray hover:text-pure-white transition-colors">Indústria</a>
+          <a href="#equipe" class="font-label text-label-lg text-metallic-gray hover:text-pure-white transition-colors">Equipe</a>
+          <a href="#assistente" data-open-chat class="font-label text-label-lg text-crimson-glow hover:text-pure-white transition-colors">Assistente</a>
+        </nav>
+
+        <a href="#sobre" class="inline-flex items-center gap-2 px-5 py-2 rounded bg-industrial-red hover:bg-crimson-dark text-pure-white font-label text-label-lg transition-colors shrink-0">
+          <span>Explorar</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero (Abertura) -->
+      <section class="bg-deep-black blueprint-dark pt-28 pb-20 lg:pt-36 lg:pb-28 px-6 border-b border-hairline-dark">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Coluna Esquerda -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-graphite border border-hairline-dark font-mono text-label-sm text-crimson-glow uppercase">
+              <span class="w-2 h-2 rounded-full bg-crimson-glow"></span>
+              PROJETO ACADÊMICO • TURMA DE MANUFATURA DIGITAL • SENAI
+            </span>
+
+            <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-pure-white text-balance uppercase">
+              O FUTURO DA AUTOMAÇÃO ESTÁ <span class="text-crimson-glow">EM NOSSAS MÃOS.</span>
+            </h1>
+
+            <p class="font-body text-body-lg text-metallic-gray max-w-xl text-pretty">
+              Desenvolvimento integral de um braço robótico industrial articulado unindo engenharia CAD, manufatura aditiva e controle eletrônico de alta precisão.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#sobre" class="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-industrial-red hover:bg-crimson-dark text-pure-white font-label text-label-lg transition-colors">
+                <span>Explorar Projeto</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">precision_manufacturing</span>
+              </a>
+              <a href="#equipe" class="inline-flex items-center gap-2 px-6 py-3.5 rounded border border-metallic-gray/50 hover:border-pure-white text-pure-white font-label text-label-lg transition-colors">
+                <span>Nossa Equipe</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Moldura Técnica + Foto Realista -->
+          <div class="lg:col-span-6">
+            <div class="relative p-3 rounded-xl bg-graphite border border-hairline-dark shadow-2xl">
+              <div class="flex items-center justify-between px-3 pb-3 border-b border-hairline-dark mb-3">
+                <span class="font-mono text-label-sm text-metallic-gray">SPEC // PROTÓTIPO 6-EIXOS</span>
+                <span class="font-mono text-label-sm text-crimson-glow">SYS_ONLINE</span>
+              </div>
+              <div class="relative rounded-lg overflow-hidden border border-industrial-red/40">
+                <img src="/images/braco-destaque.jpg" alt="Braço robótico industrial preto com detalhes em vermelho metálico em estúdio técnico" class="w-full h-[320px] sm:h-[400px] object-cover object-center">
+              </div>
+              <div class="grid grid-cols-3 gap-3 pt-3 px-1">
+                <div class="p-2.5 rounded bg-deep-black border border-hairline-dark">
+                  <span class="block font-mono text-label-sm text-metallic-gray">EIXOS</span>
+                  <span class="font-mono text-mono-md text-pure-white tabular-nums">6 DOF</span>
+                </div>
+                <div class="p-2.5 rounded bg-deep-black border border-hairline-dark">
+                  <span class="block font-mono text-label-sm text-metallic-gray">PRECISÃO</span>
+                  <span class="font-mono text-mono-md text-crimson-glow tabular-nums">±0.1 mm</span>
+                </div>
+                <div class="p-2.5 rounded bg-deep-black border border-hairline-dark">
+                  <span class="block font-mono text-label-sm text-metallic-gray">CONTROLE</span>
+                  <span class="font-mono text-mono-md text-pure-white">CNC / PWM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 // Sobre o Projeto (Fundo Claro) -->
+      <section id="sobre" class="bg-ice-white text-deep-black blueprint-light py-20 lg:py-24 px-6 border-b border-hairline-light">
+        <div class="max-w-7xl mx-auto flex flex-col gap-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-7 flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-dark uppercase tracking-widest">01 // SOBRE O PROJETO</span>
+              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-deep-black text-balance">
+                Inovação Aplicada à Formação Industrial
+              </h2>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="font-body text-body-lg text-slate-ink text-pretty">
+                Concebido pelos alunos de Manufatura Digital do SENAI, o projeto integra concepção mecânica, prototipagem rápida e automação embarcada em um manipulador funcional voltado aos desafios reais da Indústria 4.0.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article class="p-7 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-label-sm text-crimson-dark">01.A // OBJETIVO</span>
+                <span class="material-symbols-outlined text-crimson-dark text-[24px]" aria-hidden="true">target</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-deep-black">Finalidade</h3>
+              <p class="font-body text-body-md text-slate-ink">
+                Consolidar conhecimentos de modelagem 3D, fabricação digital, eletrônica de potência e lógica de programação através da construção de um braço robótico didático e operacional.
+              </p>
+            </article>
+
+            <article class="p-7 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-label-sm text-crimson-dark">01.B // IMPACTO</span>
+                <span class="material-symbols-outlined text-crimson-dark text-[24px]" aria-hidden="true">factory</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-deep-black">Importância Industrial</h3>
+              <p class="font-body text-body-md text-slate-ink">
+                Reproduz em escala de laboratório as cinemáticas, rotinas de posicionamento e integração de sensores presentes em células robotizadas de manufatura moderna.
+              </p>
+            </article>
+          </div>
+
+          <div class="rounded-xl overflow-hidden bg-pure-white border border-hairline-light p-4">
+            <img src="/images/braco-vista-explodida.jpg" alt="Ilustração técnica em vista explodida do braço robótico demonstrando estrutura e subsistemas" class="w-full h-[320px] sm:h-[440px] object-cover object-center rounded-lg">
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 // Como Funciona o Braço Robótico (Fundo Escuro) -->
+      <section id="funcionamento" class="bg-deep-black blueprint-dark py-20 lg:py-24 px-6 border-b border-hairline-dark">
+        <div class="max-w-7xl mx-auto flex flex-col gap-12">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <span class="font-mono text-label-sm text-crimson-glow uppercase tracking-widest">02 // COMO FUNCIONA O BRAÇO ROBÓTICO</span>
+            <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-pure-white text-balance">
+              Arquitetura Cinemática &amp; Sistemas Integrados
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Diagrama Cinemático à Esquerda -->
+            <div class="lg:col-span-5 p-6 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-4">
+              <div class="flex items-center justify-between border-b border-hairline-dark pb-3">
+                <span class="font-mono text-label-sm text-metallic-gray">DIAGRAMA CINEMÁTICO // 6 EIXOS</span>
+                <span class="font-mono text-label-sm text-crimson-glow">CAD-02</span>
+              </div>
+              <svg viewBox="0 0 400 340" class="w-full h-auto" aria-label="Diagrama cinemático do braço robótico com 6 eixos">
+                <ellipse cx="200" cy="300" rx="130" ry="18" fill="none" stroke="#DC2626" stroke-opacity="0.4" stroke-dasharray="4 4"></ellipse>
+                <rect x="145" y="276" width="110" height="24" rx="4" fill="#1C2029" stroke="#A1A8B3" stroke-width="1.5"></rect>
+                <rect x="170" y="246" width="60" height="30" rx="3" fill="#0A0B0E" stroke="#DC2626" stroke-width="1.5"></rect>
+                <!-- J1 Base -->
+                <circle cx="200" cy="246" r="10" fill="#DC2626"></circle>
+                <text x="218" y="250" fill="#F4F6F9" font-family="monospace" font-size="11">J1 BASE</text>
+                <!-- Link 1 -->
+                <line x1="200" y1="246" x2="145" y2="145" stroke="#F4F6F9" stroke-width="10" stroke-linecap="round"></line>
+                <line x1="200" y1="246" x2="145" y2="145" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"></line>
+                <!-- J2 Ombro -->
+                <circle cx="145" cy="145" r="9" fill="#DC2626"></circle>
+                <text x="72" y="148" fill="#F4F6F9" font-family="monospace" font-size="11">J2 OMBRO</text>
+                <!-- Link 2 -->
+                <line x1="145" y1="145" x2="255" y2="85" stroke="#A1A8B3" stroke-width="8" stroke-linecap="round"></line>
+                <!-- J3 Cotovelo -->
+                <circle cx="255" cy="85" r="8" fill="#DC2626"></circle>
+                <text x="270" y="88" fill="#F4F6F9" font-family="monospace" font-size="11">J3 COTOVELO</text>
+                <!-- Punho & Garra -->
+                <line x1="255" y1="85" x2="310" y2="120" stroke="#F4F6F9" stroke-width="6" stroke-linecap="round"></line>
+                <circle cx="310" cy="120" r="6" fill="#EF4444"></circle>
+                <text x="275" y="145" fill="#EF4444" font-family="monospace" font-size="11">J4-J6 GARRA</text>
+                <path d="M310,120 L328,112 M310,120 L324,134" stroke="#F4F6F9" stroke-width="3" stroke-linecap="round"></path>
+              </svg>
+            </div>
+
+            <!-- Grade de 6 Cartões Numerados à Direita -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
+                <span class="font-mono text-label-sm text-crimson-glow">01 // MECÂNICA</span>
+                <h3 class="font-title text-title-lg text-pure-white">Estrutura Mecânica</h3>
+                <p class="font-body text-body-md text-metallic-gray">Elos dimensionados para suportar esforços de torção e flexão com baixo peso próprio.</p>
+              </article>
+
+              <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
+                <span class="font-mono text-label-sm text-crimson-glow">02 // CINEMÁTICA</span>
+                <h3 class="font-title text-title-lg text-pure-white">Articulações e Eixos</h3>
+                <p class="font-body text-body-md text-metallic-gray">Juntas rotativas com rolamentos de precisão que ampliam o envelope de trabalho.</p>
+              </article>
+
+              <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
+                <span class="font-mono text-label-sm text-crimson-glow">03 // ATUAÇÃO</span>
+                <h3 class="font-title text-title-lg text-pure-white">Motores e Movimentação</h3>
+                <p class="font-body text-body-md text-metallic-gray">Motores de alto torque com redução mecânica para deslocamentos suaves e repetitivos.</p>
+              </article>
+
+              <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
+                <span class="font-mono text-label-sm text-crimson-glow">04 // LÓGICA</span>
+                <h3 class="font-title text-title-lg text-pure-white">Sistema de Controle</h3>
+                <p class="font-body text-body-md text-metallic-gray">Unidade microcontrolada executando trajetórias, rampas de aceleração e leitura de sensores.</p>
+              </article>
+
+              <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
+                <span class="font-mono text-label-sm text-crimson-glow">05 // ENERGIA</span>
+                <h3 class="font-title text-title-lg text-pure-white">Alimentação Elétrica</h3>
+                <p class="font-body text-body-md text-metallic-gray">Fonte estabilizada com barramento separado entre potência dos atuadores e lógica de controle.</p>
+              </article>
+
+              <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
+                <span class="font-mono text-label-sm text-crimson-glow">06 // EFETUADOR</span>
+                <h3 class="font-title text-title-lg text-pure-white">Garra/Ferramenta</h3>
+                <p class="font-body text-body-md text-metallic-gray">Efetuador terminal modular projetado para pega segura e manipulação de peças industriais.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 // Componentes e Tecnologias (Fundo Escuro com Campos Editáveis) -->
+      <section id="componentes" class="bg-graphite py-20 lg:py-24 px-6 border-b border-hairline-dark">
+        <div class="max-w-7xl mx-auto flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-label-sm text-crimson-glow uppercase tracking-widest">03 // COMPONENTES E TECNOLOGIAS</span>
+              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-pure-white">Ficha Técnica Editável</h2>
+            </div>
+            <span class="font-mono text-label-sm text-metallic-gray px-3 py-1.5 rounded bg-deep-black border border-hairline-dark">Clique nos campos para editar os dados do grupo</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">SPEC 01</span>
+              <h3 class="font-title text-title-lg text-pure-white">Motores</h3>
+              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
+                [Editar: ex. 4x Motores de Passo NEMA 17 + 2x Servomotores MG996R de alto torque]
+              </p>
+            </article>
+
+            <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">SPEC 02</span>
+              <h3 class="font-title text-title-lg text-pure-white">Estrutura do Braço</h3>
+              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
+                [Editar: ex. Braços articulados com alcance de 450mm e rolamentos axiais 608ZZ]
+              </p>
+            </article>
+
+            <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">SPEC 03</span>
+              <h3 class="font-title text-title-lg text-pure-white">Sistema Eletrônico</h3>
+              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
+                [Editar: ex. Drivers A4988/TMC2208, fonte chaveada 12V 10A e reguladores 5V]
+              </p>
+            </article>
+
+            <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">SPEC 04</span>
+              <h3 class="font-title text-title-lg text-pure-white">Microcontrolador</h3>
+              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
+                [Editar: ex. Arduino Mega 2560 / ESP32 com comunicação Serial e Wi-Fi]
+              </p>
+            </article>
+
+            <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">SPEC 05</span>
+              <h3 class="font-title text-title-lg text-pure-white">Sensores</h3>
+              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
+                [Editar: ex. Chaves fim de curso ópticas e potenciômetros/encoders de posição]
+              </p>
+            </article>
+
+            <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">SPEC 06</span>
+              <h3 class="font-title text-title-lg text-pure-white">Garra Robótica</h3>
+              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
+                [Editar: ex. Garra paralela acionada por micro-servo com ponteiras emborrachadas]
+              </p>
+            </article>
+
+            <article class="lg:col-span-3 p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">SPEC 07</span>
+              <h3 class="font-title text-title-lg text-pure-white">Materiais Utilizados na Fabricação</h3>
+              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
+                [Editar: ex. Filamento PETG / PLA+ para impressão 3D, chapas de alumínio / acrílico cortadas a laser e fixadores M3/M4 em aço inox]
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 // Etapas de Desenvolvimento (Fundo Claro - 8 Cartões) -->
+      <section id="etapas" class="bg-ice-white text-deep-black blueprint-light py-20 lg:py-24 px-6 border-b border-hairline-light">
+        <div class="max-w-7xl mx-auto flex flex-col gap-12">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <span class="font-mono text-label-sm text-crimson-dark uppercase tracking-widest">04 // ETAPAS DE DESENVOLVIMENTO</span>
+            <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-deep-black">
+              Linha do Tempo de Engenharia
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- 1 a 7 -->
+            <article class="p-5 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-4">
+              <div class="h-32 rounded-lg bg-ice-white border border-dashed border-hairline-light flex flex-col items-center justify-center gap-1 text-slate-ink">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_a_photo</span>
+                <span class="font-mono text-label-sm">Foto Etapa 01</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-crimson-dark">ETAPA 01</span>
+                <h3 class="font-title text-title-md text-deep-black">Planejamento</h3>
+                <p class="font-body text-body-md text-slate-ink">Definição de requisitos, carga útil e cronograma.</p>
+              </div>
+            </article>
+
+            <article class="p-5 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-4">
+              <div class="h-32 rounded-lg bg-ice-white border border-dashed border-hairline-light flex flex-col items-center justify-center gap-1 text-slate-ink">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_a_photo</span>
+                <span class="font-mono text-label-sm">Foto Etapa 02</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-crimson-dark">ETAPA 02</span>
+                <h3 class="font-title text-title-md text-deep-black">Modelagem 3D</h3>
+                <p class="font-body text-body-md text-slate-ink">Projeto CAD paramétrico e validação de interferências.</p>
+              </div>
+            </article>
+
+            <article class="p-5 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-4">
+              <div class="h-32 rounded-lg bg-ice-white border border-dashed border-hairline-light flex flex-col items-center justify-center gap-1 text-slate-ink">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_a_photo</span>
+                <span class="font-mono text-label-sm">Foto Etapa 03</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-crimson-dark">ETAPA 03</span>
+                <h3 class="font-title text-title-md text-deep-black">Desenvolvimento das Peças</h3>
+                <p class="font-body text-body-md text-slate-ink">Detalhamento de tolerâncias, encaixes e furação.</p>
+              </div>
+            </article>
+
+            <article class="p-5 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-4">
+              <div class="h-32 rounded-lg bg-ice-white border border-dashed border-hairline-light flex flex-col items-center justify-center gap-1 text-slate-ink">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_a_photo</span>
+                <span class="font-mono text-label-sm">Foto Etapa 04</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-crimson-dark">ETAPA 04</span>
+                <h3 class="font-title text-title-md text-deep-black">Fabricação</h3>
+                <p class="font-body text-body-md text-slate-ink">Impressão 3D, corte a laser e usinagem de suportes.</p>
+              </div>
+            </article>
+
+            <article class="p-5 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-4">
+              <div class="h-32 rounded-lg bg-ice-white border border-dashed border-hairline-light flex flex-col items-center justify-center gap-1 text-slate-ink">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_a_photo</span>
+                <span class="font-mono text-label-sm">Foto Etapa 05</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-crimson-dark">ETAPA 05</span>
+                <h3 class="font-title text-title-md text-deep-black">Montagem</h3>
+                <p class="font-body text-body-md text-slate-ink">Integração mecânica, rolamentos e chicote elétrico.</p>
+              </div>
+            </article>
+
+            <article class="p-5 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-4">
+              <div class="h-32 rounded-lg bg-ice-white border border-dashed border-hairline-light flex flex-col items-center justify-center gap-1 text-slate-ink">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_a_photo</span>
+                <span class="font-mono text-label-sm">Foto Etapa 06</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-crimson-dark">ETAPA 06</span>
+                <h3 class="font-title text-title-md text-deep-black">Programação</h3>
+                <p class="font-body text-body-md text-slate-ink">Firmware de controle, rotinas de movimento e interface.</p>
+              </div>
+            </article>
+
+            <article class="p-5 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-4">
+              <div class="h-32 rounded-lg bg-ice-white border border-dashed border-hairline-light flex flex-col items-center justify-center gap-1 text-slate-ink">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_a_photo</span>
+                <span class="font-mono text-label-sm">Foto Etapa 07</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-crimson-dark">ETAPA 07</span>
+                <h3 class="font-title text-title-md text-deep-black">Testes e Ajustes</h3>
+                <p class="font-body text-body-md text-slate-ink">Calibração angular, repetibilidade e carga real.</p>
+              </div>
+            </article>
+
+            <!-- Etapa 08: Resultado Final destacado em vermelho -->
+            <article class="p-5 rounded-xl bg-crimson-dark text-pure-white border border-industrial-red flex flex-col gap-4 shadow-xl">
+              <div class="h-32 rounded-lg bg-crimson-dark/50 border border-dashed border-pure-white/40 flex flex-col items-center justify-center gap-1 text-pure-white">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified</span>
+                <span class="font-mono text-label-sm">Foto Etapa 08</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-pure-white/90">ETAPA 08 // ENTREGA</span>
+                <h3 class="font-title text-title-md text-pure-white">Resultado Final</h3>
+                <p class="font-body text-body-md text-pure-white/90">Protótipo validado em operação contínua no SENAI.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 // Manufatura Digital (Fundo Escuro) -->
+      <section class="bg-deep-black blueprint-dark py-20 lg:py-24 px-6 border-b border-hairline-dark">
+        <div class="max-w-7xl mx-auto flex flex-col gap-10">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <span class="font-mono text-label-sm text-crimson-glow uppercase tracking-widest">05 // MANUFATURA DIGITAL</span>
+            <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-pure-white">
+              Do Modelo Virtual ao Protótipo Físico
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article class="p-7 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">ENGENHARIA VIRTUAL</span>
+              <h3 class="font-headline text-headline-md text-pure-white">Modelagem &amp; Simulação</h3>
+              <p class="font-body text-body-md text-metallic-gray">
+                Antes da fabricação de qualquer componente, cada junta e elo foi validado em ambiente CAD 3D para prevenir colisões e otimizar a distribuição de massa.
+              </p>
+            </article>
+
+            <article class="p-7 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">FABRICAÇÃO INTELIGENTE</span>
+              <h3 class="font-headline text-headline-md text-pure-white">Prototipagem &amp; Automação</h3>
+              <p class="font-body text-body-md text-metallic-gray">
+                Conversão direta dos modelos digitais em peças físicas via impressão 3D e manufatura CNC, integrando o hardware à lógica de automação industrial.
+              </p>
+            </article>
+          </div>
+
+          <div class="rounded-xl overflow-hidden border border-industrial-red/40 bg-graphite p-3">
+            <img src="/images/manufatura-cad-prototipagem.jpg" alt="Ilustração de modelo CAD em wireframe vermelho se transformando em protótipo físico impresso em 3D" class="w-full h-[320px] sm:h-[440px] object-cover object-center rounded-lg">
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 // Galeria do Projeto (Fundo Escuro - 6 Cartões Clicáveis com Modal) -->
+      <section id="galeria" class="bg-graphite py-20 lg:py-24 px-6 border-b border-hairline-dark">
+        <div class="max-w-7xl mx-auto flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-label-sm text-crimson-glow uppercase tracking-widest">06 // GALERIA DO PROJETO</span>
+              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-pure-white">Registro Técnico de Execução</h2>
+            </div>
+            <span class="font-mono text-label-sm text-metallic-gray">Clique em qualquer registro para ampliar</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <button type="button" data-gallery-title="Modelagem 3D" data-gallery-img="/images/galeria-modelagem-3d.jpg" class="gallery-item group text-left rounded-xl overflow-hidden bg-deep-black border border-hairline-dark hover:border-industrial-red transition-colors">
+              <img src="/images/galeria-modelagem-3d.jpg" alt="Modelagem 3D do braço robótico" class="w-full h-56 object-cover">
+              <div class="p-4 flex items-center justify-between">
+                <span class="font-title text-title-md text-pure-white">Modelagem 3D</span>
+                <span class="material-symbols-outlined text-crimson-glow text-[20px]" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+
+            <button type="button" data-gallery-title="Peças Fabricadas" data-gallery-img="/images/galeria-pecas-fabricadas.jpg" class="gallery-item group text-left rounded-xl overflow-hidden bg-deep-black border border-hairline-dark hover:border-industrial-red transition-colors">
+              <img src="/images/galeria-pecas-fabricadas.jpg" alt="Peças fabricadas do braço robótico" class="w-full h-56 object-cover">
+              <div class="p-4 flex items-center justify-between">
+                <span class="font-title text-title-md text-pure-white">Peças Fabricadas</span>
+                <span class="material-symbols-outlined text-crimson-glow text-[20px]" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+
+            <button type="button" data-gallery-title="Processo de Montagem" data-gallery-img="/images/galeria-montagem.jpg" class="gallery-item group text-left rounded-xl overflow-hidden bg-deep-black border border-hairline-dark hover:border-industrial-red transition-colors">
+              <img src="/images/galeria-montagem.jpg" alt="Processo de montagem do protótipo" class="w-full h-56 object-cover">
+              <div class="p-4 flex items-center justify-between">
+                <span class="font-title text-title-md text-pure-white">Processo de Montagem</span>
+                <span class="material-symbols-outlined text-crimson-glow text-[20px]" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+
+            <button type="button" data-gallery-title="Circuitos e Componentes" data-gallery-img="/images/galeria-circuitos.jpg" class="gallery-item group text-left rounded-xl overflow-hidden bg-deep-black border border-hairline-dark hover:border-industrial-red transition-colors">
+              <img src="/images/galeria-circuitos.jpg" alt="Circuitos e componentes eletrônicos" class="w-full h-56 object-cover">
+              <div class="p-4 flex items-center justify-between">
+                <span class="font-title text-title-md text-pure-white">Circuitos e Componentes</span>
+                <span class="material-symbols-outlined text-crimson-glow text-[20px]" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+
+            <button type="button" data-gallery-title="Testes de Movimentação" data-gallery-img="/images/galeria-testes-movimentacao.jpg" class="gallery-item group text-left rounded-xl overflow-hidden bg-deep-black border border-hairline-dark hover:border-industrial-red transition-colors">
+              <img src="/images/galeria-testes-movimentacao.jpg" alt="Testes de movimentação e calibração" class="w-full h-56 object-cover">
+              <div class="p-4 flex items-center justify-between">
+                <span class="font-title text-title-md text-pure-white">Testes de Movimentação</span>
+                <span class="material-symbols-outlined text-crimson-glow text-[20px]" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+
+            <button type="button" data-gallery-title="Braço Robótico Finalizado" data-gallery-img="/images/galeria-braco-finalizado.jpg" class="gallery-item group text-left rounded-xl overflow-hidden bg-deep-black border border-hairline-dark hover:border-industrial-red transition-colors">
+              <img src="/images/galeria-braco-finalizado.jpg" alt="Braço robótico finalizado em bancada" class="w-full h-56 object-cover">
+              <div class="p-4 flex items-center justify-between">
+                <span class="font-title text-title-md text-pure-white">Braço Robótico Finalizado</span>
+                <span class="material-symbols-outlined text-crimson-glow text-[20px]" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 // Aplicações na Indústria (Fundo Claro - 5 Cartões Fotográficos) -->
+      <section id="industria" class="bg-ice-white text-deep-black blueprint-light py-20 lg:py-24 px-6 border-b border-hairline-light">
+        <div class="max-w-7xl mx-auto flex flex-col gap-10">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <span class="font-mono text-label-sm text-crimson-dark uppercase tracking-widest">07 // APLICAÇÕES NA INDÚSTRIA</span>
+            <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-deep-black">
+              Cenários Reais de Automação
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+            <article class="lg:col-span-3 relative h-64 rounded-xl overflow-hidden border border-hairline-light">
+              <img src="/images/aplicacao-linhas-producao.jpg" alt="Linhas de Produção automatizadas" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-black via-deep-black/75 to-transparent p-6 flex flex-col justify-end gap-1.5">
+                <span class="inline-block self-start px-2.5 py-0.5 rounded bg-industrial-red font-mono text-label-sm text-pure-white">APLICAÇÃO 01</span>
+                <h3 class="font-headline text-headline-md text-pure-white">Linhas de Produção</h3>
+              </div>
+            </article>
+
+            <article class="lg:col-span-3 relative h-64 rounded-xl overflow-hidden border border-hairline-light">
+              <img src="/images/aplicacao-montagem.jpg" alt="Montagem de Componentes eletrônicos" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-black via-deep-black/75 to-transparent p-6 flex flex-col justify-end gap-1.5">
+                <span class="inline-block self-start px-2.5 py-0.5 rounded bg-industrial-red font-mono text-label-sm text-pure-white">APLICAÇÃO 02</span>
+                <h3 class="font-headline text-headline-md text-pure-white">Montagem de Componentes</h3>
+              </div>
+            </article>
+
+            <article class="lg:col-span-2 relative h-64 rounded-xl overflow-hidden border border-hairline-light">
+              <img src="/images/aplicacao-separacao.jpg" alt="Separação e Movimentação de peças" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-black via-deep-black/75 to-transparent p-6 flex flex-col justify-end gap-1.5">
+                <span class="inline-block self-start px-2.5 py-0.5 rounded bg-industrial-red font-mono text-label-sm text-pure-white">APLICAÇÃO 03</span>
+                <h3 class="font-title text-title-lg text-pure-white">Separação e Movimentação</h3>
+              </div>
+            </article>
+
+            <article class="lg:col-span-2 relative h-64 rounded-xl overflow-hidden border border-hairline-light">
+              <img src="/images/aplicacao-inspecao.jpg" alt="Inspeção Industrial óptica" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-black via-deep-black/75 to-transparent p-6 flex flex-col justify-end gap-1.5">
+                <span class="inline-block self-start px-2.5 py-0.5 rounded bg-industrial-red font-mono text-label-sm text-pure-white">APLICAÇÃO 04</span>
+                <h3 class="font-title text-title-lg text-pure-white">Inspeção Industrial</h3>
+              </div>
+            </article>
+
+            <article class="md:col-span-2 lg:col-span-2 relative h-64 rounded-xl overflow-hidden border border-hairline-light">
+              <img src="/images/aplicacao-automacao.jpg" alt="Automação de Processos fabris" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-black via-deep-black/75 to-transparent p-6 flex flex-col justify-end gap-1.5">
+                <span class="inline-block self-start px-2.5 py-0.5 rounded bg-industrial-red font-mono text-label-sm text-pure-white">APLICAÇÃO 05</span>
+                <h3 class="font-title text-title-lg text-pure-white">Automação de Processos</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 // Nossa Equipe & Instituição (Fundo Escuro - 4 Cartões Editáveis) -->
+      <section id="equipe" class="bg-deep-black blueprint-dark py-20 lg:py-24 px-6 border-b border-hairline-dark">
+        <div class="max-w-7xl mx-auto flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-label-sm text-crimson-glow uppercase tracking-widest">08 // NOSSA EQUIPE &amp; INSTITUIÇÃO</span>
+              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-pure-white">Autores do Projeto</h2>
+            </div>
+            <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-graphite border border-industrial-red/50">
+              <span class="w-2.5 h-2.5 rounded-full bg-industrial-red"></span>
+              <span class="font-mono text-label-sm text-pure-white">SENAI • Manufatura Digital</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <article class="p-6 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">INTEGRANTE 01</span>
+              <h3 contenteditable="true" class="font-title text-title-lg text-pure-white p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Nome do Integrante 01</h3>
+              <p contenteditable="true" class="font-body text-body-md text-metallic-gray p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Modelagem 3D &amp; Projeto Mecânico</p>
+            </article>
+
+            <article class="p-6 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">INTEGRANTE 02</span>
+              <h3 contenteditable="true" class="font-title text-title-lg text-pure-white p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Nome do Integrante 02</h3>
+              <p contenteditable="true" class="font-body text-body-md text-metallic-gray p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Fabricação Aditiva &amp; Montagem</p>
+            </article>
+
+            <article class="p-6 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">INTEGRANTE 03</span>
+              <h3 contenteditable="true" class="font-title text-title-lg text-pure-white p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Nome do Integrante 03</h3>
+              <p contenteditable="true" class="font-body text-body-md text-metallic-gray p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Eletrônica &amp; Acionamentos</p>
+            </article>
+
+            <article class="p-6 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-glow">INTEGRANTE 04</span>
+              <h3 contenteditable="true" class="font-title text-title-lg text-pure-white p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Nome do Integrante 04</h3>
+              <p contenteditable="true" class="font-body text-body-md text-metallic-gray p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Programação &amp; Controle</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 // Resultado e Conclusão (Fundo Claro - 3 Cartões Editáveis) -->
+      <section class="bg-ice-white text-deep-black blueprint-light py-20 lg:py-24 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col gap-10">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <span class="font-mono text-label-sm text-crimson-dark uppercase tracking-widest">09 // RESULTADO E CONCLUSÃO</span>
+            <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-deep-black">Aprendizados &amp; Próximos Passos</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="p-7 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-dark">09.A // COMPETÊNCIAS</span>
+              <h3 class="font-headline text-headline-md text-deep-black">Domínio Prático</h3>
+              <p contenteditable="true" class="font-body text-body-md text-slate-ink p-2 rounded border border-transparent focus:border-industrial-red focus:outline-none">
+                [Editar: Síntese do domínio adquirido em CAD, manufatura aditiva, eletrônica de potência e lógica de controle.]
+              </p>
+            </article>
+
+            <article class="p-7 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-dark">09.B // ENGENHARIA</span>
+              <h3 class="font-headline text-headline-md text-deep-black">Superação Técnica</h3>
+              <p contenteditable="true" class="font-body text-body-md text-slate-ink p-2 rounded border border-transparent focus:border-industrial-red focus:outline-none">
+                [Editar: Principais desafios mecânicos e de calibração superados durante a montagem e os testes do protótipo.]
+              </p>
+            </article>
+
+            <article class="p-7 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-crimson-dark">09.C // EVOLUÇÃO</span>
+              <h3 class="font-headline text-headline-md text-deep-black">Melhorias Futuras</h3>
+              <p contenteditable="true" class="font-body text-body-md text-slate-ink p-2 rounded border border-transparent focus:border-industrial-red focus:outline-none">
+                [Editar: Visão computacional, controle remoto via rede industrial e novas ferramentas intercambiáveis.]
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Rodapé Escuro -->
+    <footer class="bg-deep-black border-t border-hairline-dark py-10 px-6">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded bg-industrial-red text-pure-white font-display text-label-lg">SENAI</span>
+            <span class="font-title text-title-md text-pure-white">Manufatura Digital</span>
+          </div>
+          <p contenteditable="true" class="font-body text-body-md text-metallic-gray p-1 rounded border border-transparent focus:border-industrial-red focus:outline-none">
+            Turma de Manufatura Digital • Equipe [Editar Identificação da Equipe] • 2026
+          </p>
+        </div>
+
+        <a href="#topo" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-hairline-dark hover:border-industrial-red font-mono text-label-sm text-pure-white transition-colors">
+          <span>Voltar ao topo</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal da Galeria -->
+  <div id="gallery-modal" class="hidden fixed inset-0 z-50 bg-deep-black/90 backdrop-blur-md flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="max-w-3xl w-full rounded-xl bg-graphite border border-industrial-red/50 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-hairline-dark">
+        <h3 id="modal-title" class="font-title text-title-lg text-pure-white">Registro</h3>
+        <button id="modal-close" type="button" aria-label="Fechar ampliação" class="w-9 h-9 rounded-full bg-deep-black border border-hairline-dark text-pure-white hover:border-industrial-red flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-4 bg-deep-black">
+        <img id="modal-img" src alt class="w-full max-h-[716px] object-contain rounded-lg" data-stitch-vh="max-h-[716px]===max-h-[70vh]">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('gallery-modal');
+      const modalImg = document.getElementById('modal-img');
+      const modalTitle = document.getElementById('modal-title');
+      const modalClose = document.getElementById('modal-close');
+
+      document.querySelectorAll('.gallery-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          modalImg.src = btn.getAttribute('data-gallery-img');
+          modalImg.alt = btn.getAttribute('data-gallery-title');
+          modalTitle.textContent = btn.getAttribute('data-gallery-title');
+          modal.classList.remove('hidden');
+        });
+      });
+
+      modalClose.addEventListener('click', function () {
+        modal.classList.add('hidden');
+      });
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+        }
+      });
+    })();
+  </script>
+
+
+  <!-- Assistente de chat (RAG) -->
+  <button type="button" id="chat-fab" class="chat-fab" aria-controls="chat-panel">
+    <span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>
+    <span>Pergunte ao assistente</span>
+  </button>
+  <section id="chat-panel" class="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
+    <header class="chat-header">
+      <div>
+        <h2 id="chat-title">Assistente do Projeto</h2>
+        <p>Base de conhecimento · chão de fábrica</p>
+      </div>
+      <button type="button" id="chat-close" class="chat-close" aria-label="Fechar assistente">FECHAR</button>
+    </header>
+    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+    <form id="chat-form" class="chat-form">
+      <label for="chat-input" class="sr-only">Sua pergunta</label>
+      <textarea id="chat-input" rows="1" maxlength="1500" placeholder="Digite sua dúvida…"></textarea>
+      <button type="submit" id="chat-send">Enviar</button>
+    </form>
+  </section>
+  <script src="/js/chat.js" defer></script>
+</body></html>

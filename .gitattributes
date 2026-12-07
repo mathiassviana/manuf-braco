@@ -1,0 +1,7 @@
+# Normaliza finais de linha (Windows/Linux) e marca imagens como binárias
+* text=auto eol=lf
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.gif binary
