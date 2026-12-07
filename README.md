@@ -156,6 +156,14 @@ Enquanto um arquivo não existir, o site mostra no lugar um quadro "Imagem pende
 | `aplicacao-separacao.jpg` | Aplicações: Separação e Movimentação |
 | `aplicacao-inspecao.jpg` | Aplicações: Inspeção Industrial |
 | `aplicacao-automacao.jpg` | Aplicações: Automação de Processos |
+| `etapa-01-planejamento.jpg` | Linha do Tempo, Etapa 01: célula com esteira e 3 braços (TCC, Fig. 2) |
+| `etapa-02-modelagem-3d.jpg` | Linha do Tempo, Etapa 02: modelo CAD do braço (TCC, Fig. 1) |
+| `etapa-03-desenhos-tecnicos.jpg` | Linha do Tempo, Etapa 03: desenho técnico do braço articulado (TCC, cap. 7) |
+| `etapa-04-fabricacao.jpg` | Linha do Tempo, Etapa 04: caixa da IHM explodida (TCC, Fig. 14) |
+| `etapa-05-montagem.jpg` | Linha do Tempo, Etapa 05: vista numerada dos conjuntos (TCC, Fig. 4) |
+| `etapa-06-programacao.jpg` | Linha do Tempo, Etapa 06: ligações no ESP32 (TCC, Fig. 16) |
+| `etapa-07-testes.jpg` | Linha do Tempo, Etapa 07: simulação de movimento (TCC, Fig. 19) |
+| `etapa-08-resultado.jpg` | Linha do Tempo, Etapa 08: gêmeo digital (TCC, Fig. 20) |
 
 Para usar outro nome ou formato (`.png`, `.webp`), altere o `src` correspondente em `public/index.html`.
 
