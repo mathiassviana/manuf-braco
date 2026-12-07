@@ -135,7 +135,7 @@
             </h1>
 
             <p class="font-body text-body-lg text-metallic-gray max-w-xl text-pretty">
-              Desenvolvimento integral de um braço robótico industrial articulado unindo engenharia CAD, manufatura aditiva e controle eletrônico de alta precisão.
+              Célula automatizada de embalagem de chocolates com três braços robóticos impressos em 3D, esteira transportadora, controle por ESP32 e gêmeo digital.
             </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -153,7 +153,7 @@
           <div class="lg:col-span-6">
             <div class="relative p-3 rounded-xl bg-graphite border border-hairline-dark shadow-2xl">
               <div class="flex items-center justify-between px-3 pb-3 border-b border-hairline-dark mb-3">
-                <span class="font-mono text-label-sm text-metallic-gray">SPEC // PROTÓTIPO 6-EIXOS</span>
+                <span class="font-mono text-label-sm text-metallic-gray">SPEC // CÉLULA DE EMBALAGEM</span>
                 <span class="font-mono text-label-sm text-crimson-glow">SYS_ONLINE</span>
               </div>
               <div class="relative rounded-lg overflow-hidden border border-industrial-red/40">
@@ -161,16 +161,16 @@
               </div>
               <div class="grid grid-cols-3 gap-3 pt-3 px-1">
                 <div class="p-2.5 rounded bg-deep-black border border-hairline-dark">
-                  <span class="block font-mono text-label-sm text-metallic-gray">EIXOS</span>
-                  <span class="font-mono text-mono-md text-pure-white tabular-nums">6 DOF</span>
+                  <span class="block font-mono text-label-sm text-metallic-gray">ESTAÇÕES</span>
+                  <span class="font-mono text-mono-md text-pure-white tabular-nums">3 braços</span>
                 </div>
                 <div class="p-2.5 rounded bg-deep-black border border-hairline-dark">
-                  <span class="block font-mono text-label-sm text-metallic-gray">PRECISÃO</span>
-                  <span class="font-mono text-mono-md text-crimson-glow tabular-nums">±0.1 mm</span>
+                  <span class="block font-mono text-label-sm text-metallic-gray">EIXOS</span>
+                  <span class="font-mono text-mono-md text-crimson-glow tabular-nums">3 DOF</span>
                 </div>
                 <div class="p-2.5 rounded bg-deep-black border border-hairline-dark">
                   <span class="block font-mono text-label-sm text-metallic-gray">CONTROLE</span>
-                  <span class="font-mono text-mono-md text-pure-white">CNC / PWM</span>
+                  <span class="font-mono text-mono-md text-pure-white">ESP32</span>
                 </div>
               </div>
             </div>
@@ -190,7 +190,7 @@
             </div>
             <div class="lg:col-span-5">
               <p class="font-body text-body-lg text-slate-ink text-pretty">
-                Concebido pelos alunos de Manufatura Digital do SENAI, o projeto integra concepção mecânica, prototipagem rápida e automação embarcada em um manipulador funcional voltado aos desafios reais da Indústria 4.0.
+                Concebido pelos alunos de Manufatura Digital do SENAI, o projeto é uma célula didática de embalagem de chocolates: três braços robóticos e uma esteira transportadora, controlados por ESP32 e acompanhados por um gêmeo digital.
               </p>
             </div>
           </div>
@@ -203,7 +203,7 @@
               </div>
               <h3 class="font-headline text-headline-md text-deep-black">Finalidade</h3>
               <p class="font-body text-body-md text-slate-ink">
-                Consolidar conhecimentos de modelagem 3D, fabricação digital, eletrônica de potência e lógica de programação através da construção de um braço robótico didático e operacional.
+                Projetar, modelar, prototipar e automatizar a célula com peças impressas em 3D e cortadas a laser, IHM Nextion, comunicação sem fio ESP-NOW e gêmeo digital no OpenSpace 3D.
               </p>
             </article>
 
@@ -214,7 +214,7 @@
               </div>
               <h3 class="font-headline text-headline-md text-deep-black">Importância Industrial</h3>
               <p class="font-body text-body-md text-slate-ink">
-                Reproduz em escala de laboratório as cinemáticas, rotinas de posicionamento e integração de sensores presentes em células robotizadas de manufatura moderna.
+                Reproduz em escala didática uma linha de embalagem de confeitos: o primeiro braço posiciona a embalagem na esteira, o segundo deposita os chocolates e o terceiro posiciona e fecha a tampa.
               </p>
             </article>
           </div>
@@ -239,10 +239,10 @@
             <!-- Diagrama Cinemático à Esquerda -->
             <div class="lg:col-span-5 p-6 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-4">
               <div class="flex items-center justify-between border-b border-hairline-dark pb-3">
-                <span class="font-mono text-label-sm text-metallic-gray">DIAGRAMA CINEMÁTICO // 6 EIXOS</span>
+                <span class="font-mono text-label-sm text-metallic-gray">DIAGRAMA CINEMÁTICO // 3 EIXOS</span>
                 <span class="font-mono text-label-sm text-crimson-glow">CAD-02</span>
               </div>
-              <svg viewBox="0 0 400 340" class="w-full h-auto" aria-label="Diagrama cinemático do braço robótico com 6 eixos">
+              <svg viewBox="0 0 400 340" class="w-full h-auto" aria-label="Diagrama cinemático do braço robótico com 3 eixos e ventosa">
                 <ellipse cx="200" cy="300" rx="130" ry="18" fill="none" stroke="#DC2626" stroke-opacity="0.4" stroke-dasharray="4 4"></ellipse>
                 <rect x="145" y="276" width="110" height="24" rx="4" fill="#1C2029" stroke="#A1A8B3" stroke-width="1.5"></rect>
                 <rect x="170" y="246" width="60" height="30" rx="3" fill="#0A0B0E" stroke="#DC2626" stroke-width="1.5"></rect>
@@ -260,11 +260,11 @@
                 <!-- J3 Cotovelo -->
                 <circle cx="255" cy="85" r="8" fill="#DC2626"></circle>
                 <text x="270" y="88" fill="#F4F6F9" font-family="monospace" font-size="11">J3 COTOVELO</text>
-                <!-- Punho & Garra -->
+                <!-- Ponta do braço: ventosa -->
                 <line x1="255" y1="85" x2="310" y2="120" stroke="#F4F6F9" stroke-width="6" stroke-linecap="round"></line>
                 <circle cx="310" cy="120" r="6" fill="#EF4444"></circle>
-                <text x="275" y="145" fill="#EF4444" font-family="monospace" font-size="11">J4-J6 GARRA</text>
-                <path d="M310,120 L328,112 M310,120 L324,134" stroke="#F4F6F9" stroke-width="3" stroke-linecap="round"></path>
+                <text x="285" y="160" fill="#EF4444" font-family="monospace" font-size="11">VENTOSA</text>
+                <path d="M310,126 L310,134 M302,134 L318,134 L314,142 L306,142 Z" stroke="#F4F6F9" stroke-width="2" fill="#EF4444" stroke-linejoin="round"></path>
               </svg>
             </div>
 
@@ -273,108 +273,108 @@
               <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
                 <span class="font-mono text-label-sm text-crimson-glow">01 // MECÂNICA</span>
                 <h3 class="font-title text-title-lg text-pure-white">Estrutura Mecânica</h3>
-                <p class="font-body text-body-md text-metallic-gray">Elos dimensionados para suportar esforços de torção e flexão com baixo peso próprio.</p>
+                <p class="font-body text-body-md text-metallic-gray">Elos em PLA impressos em 3D a partir do kit MakerQuest Mark1, modelados no SolidWorks e conferidos quanto a encaixes e interferências.</p>
               </article>
 
               <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
                 <span class="font-mono text-label-sm text-crimson-glow">02 // CINEMÁTICA</span>
                 <h3 class="font-title text-title-lg text-pure-white">Articulações e Eixos</h3>
-                <p class="font-body text-body-md text-metallic-gray">Juntas rotativas com rolamentos de precisão que ampliam o envelope de trabalho.</p>
+                <p class="font-body text-body-md text-metallic-gray">Três juntas rotativas por braço: giro da base, ombro e cotovelo. Cada toque na IHM move a junta 10°, entre 0° e 180°.</p>
               </article>
 
               <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
                 <span class="font-mono text-label-sm text-crimson-glow">03 // ATUAÇÃO</span>
                 <h3 class="font-title text-title-lg text-pure-white">Motores e Movimentação</h3>
-                <p class="font-body text-body-md text-metallic-gray">Motores de alto torque com redução mecânica para deslocamentos suaves e repetitivos.</p>
+                <p class="font-body text-body-md text-metallic-gray">Micro servo SG90 no giro da base e dois servos MG995 de engrenagens metálicas no ombro e no cotovelo, comandados por PWM de 50 Hz.</p>
               </article>
 
               <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
                 <span class="font-mono text-label-sm text-crimson-glow">04 // LÓGICA</span>
                 <h3 class="font-title text-title-lg text-pure-white">Sistema de Controle</h3>
-                <p class="font-body text-body-md text-metallic-gray">Unidade microcontrolada executando trajetórias, rampas de aceleração e leitura de sensores.</p>
+                <p class="font-body text-body-md text-metallic-gray">Um ESP32 mestre lê a IHM Nextion e o sensor, comanda os três braços e envia cada comando por ESP-NOW a um ESP32 escravo ligado ao computador.</p>
               </article>
 
               <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
                 <span class="font-mono text-label-sm text-crimson-glow">05 // ENERGIA</span>
                 <h3 class="font-title text-title-lg text-pure-white">Alimentação Elétrica</h3>
-                <p class="font-body text-body-md text-metallic-gray">Fonte estabilizada com barramento separado entre potência dos atuadores e lógica de controle.</p>
+                <p class="font-body text-body-md text-metallic-gray">Fonte de 5 a 6 V (mín. 10 A) para servos, ventosas e IHM; fonte de 12 V para as bombas de vácuo; GND comum com o ESP32.</p>
               </article>
 
               <article class="p-5 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-2">
                 <span class="font-mono text-label-sm text-crimson-glow">06 // EFETUADOR</span>
-                <h3 class="font-title text-title-lg text-pure-white">Garra/Ferramenta</h3>
-                <p class="font-body text-body-md text-metallic-gray">Efetuador terminal modular projetado para pega segura e manipulação de peças industriais.</p>
+                <h3 class="font-title text-title-lg text-pure-white">Ventosa e Bomba de Vácuo</h3>
+                <p class="font-body text-body-md text-metallic-gray">A garra do kit foi trocada por uma ventosa ligada a uma bomba de vácuo de 12 V, que pega embalagens lisas sem deformá-las.</p>
               </article>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 03 // Componentes e Tecnologias (Fundo Escuro com Campos Editáveis) -->
+      <!-- 03 // Componentes e Tecnologias (Fundo Escuro) -->
       <section id="componentes" class="bg-graphite py-20 lg:py-24 px-6 border-b border-hairline-dark">
         <div class="max-w-7xl mx-auto flex flex-col gap-10">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="flex flex-col gap-2">
               <span class="font-mono text-label-sm text-crimson-glow uppercase tracking-widest">03 // COMPONENTES E TECNOLOGIAS</span>
-              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-pure-white">Ficha Técnica Editável</h2>
+              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-pure-white">Ficha Técnica</h2>
             </div>
-            <span class="font-mono text-label-sm text-metallic-gray px-3 py-1.5 rounded bg-deep-black border border-hairline-dark">Clique nos campos para editar os dados do grupo</span>
+            <span class="font-mono text-label-sm text-metallic-gray px-3 py-1.5 rounded bg-deep-black border border-hairline-dark">Dados do protótipo • 2026</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
               <span class="font-mono text-label-sm text-crimson-glow">SPEC 01</span>
               <h3 class="font-title text-title-lg text-pure-white">Motores</h3>
-              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
-                [Editar: ex. 4x Motores de Passo NEMA 17 + 2x Servomotores MG996R de alto torque]
+              <p class="p-3 rounded bg-graphite border border-hairline-dark font-body text-body-md text-metallic-gray">
+                Por braço: 1 micro servo SG90 (giro da base) e 2 servos TowerPro MG995 (ombro e cotovelo, engrenagens metálicas, 9,4 a 11 kgf·cm). Na célula: 3 SG90 e 6 MG995.
               </p>
             </article>
 
             <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
               <span class="font-mono text-label-sm text-crimson-glow">SPEC 02</span>
               <h3 class="font-title text-title-lg text-pure-white">Estrutura do Braço</h3>
-              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
-                [Editar: ex. Braços articulados com alcance de 450mm e rolamentos axiais 608ZZ]
+              <p class="p-3 rounded bg-graphite border border-hairline-dark font-body text-body-md text-metallic-gray">
+                Braço articulado baseado no kit MakerQuest Mark1, com peças em PLA impressas em 3D e modeladas no SolidWorks (17 desenhos técnicos). Montagem cronometrada: 81 min.
               </p>
             </article>
 
             <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
               <span class="font-mono text-label-sm text-crimson-glow">SPEC 03</span>
               <h3 class="font-title text-title-lg text-pure-white">Sistema Eletrônico</h3>
-              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
-                [Editar: ex. Drivers A4988/TMC2208, fonte chaveada 12V 10A e reguladores 5V]
+              <p class="p-3 rounded bg-graphite border border-hairline-dark font-body text-body-md text-metallic-gray">
+                Fonte de 5 a 6 V (mín. 10 A) para servos, ventosas e tela; fonte de 12 V para as bombas, acionadas por relé ou MOSFET; GND comum. IHM Nextion 4,3" (NX4827T043).
               </p>
             </article>
 
             <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
               <span class="font-mono text-label-sm text-crimson-glow">SPEC 04</span>
               <h3 class="font-title text-title-lg text-pure-white">Microcontrolador</h3>
-              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
-                [Editar: ex. Arduino Mega 2560 / ESP32 com comunicação Serial e Wi-Fi]
+              <p class="p-3 rounded bg-graphite border border-hairline-dark font-body text-body-md text-metallic-gray">
+                2 ESP32 DevKit V1. O mestre lê a IHM e o sensor e comanda os 3 braços; o escravo recebe os comandos por ESP-NOW e os repassa ao computador pela porta USB.
               </p>
             </article>
 
             <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
               <span class="font-mono text-label-sm text-crimson-glow">SPEC 05</span>
               <h3 class="font-title text-title-lg text-pure-white">Sensores</h3>
-              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
-                [Editar: ex. Chaves fim de curso ópticas e potenciômetros/encoders de posição]
+              <p class="p-3 rounded bg-graphite border border-hairline-dark font-body text-body-md text-metallic-gray">
+                Sensor infravermelho FC-51 (LM393) como barreira na esteira: registra a passagem das embalagens para o dashboard. Os servos não informam a posição ao controlador.
               </p>
             </article>
 
             <article class="p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
               <span class="font-mono text-label-sm text-crimson-glow">SPEC 06</span>
-              <h3 class="font-title text-title-lg text-pure-white">Garra Robótica</h3>
-              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
-                [Editar: ex. Garra paralela acionada por micro-servo com ponteiras emborrachadas]
+              <h3 class="font-title text-title-lg text-pure-white">Efetuador: Ventosa</h3>
+              <p class="p-3 rounded bg-graphite border border-hairline-dark font-body text-body-md text-metallic-gray">
+                Ventosa de silicone em suporte de PLA, ligada a uma bomba de vácuo YX DC 12 V, no lugar da garra do kit. Uma bomba e uma ventosa por braço.
               </p>
             </article>
 
             <article class="lg:col-span-3 p-6 rounded-xl bg-deep-black border border-hairline-dark flex flex-col gap-3">
               <span class="font-mono text-label-sm text-crimson-glow">SPEC 07</span>
               <h3 class="font-title text-title-lg text-pure-white">Materiais Utilizados na Fabricação</h3>
-              <p contenteditable="true" class="p-3 rounded bg-graphite border border-hairline-dark focus:border-industrial-red focus:outline-none font-body text-body-md text-metallic-gray">
-                [Editar: ex. Filamento PETG / PLA+ para impressão 3D, chapas de alumínio / acrílico cortadas a laser e fixadores M3/M4 em aço inox]
+              <p class="p-3 rounded bg-graphite border border-hairline-dark font-body text-body-md text-metallic-gray">
+                PLA para impressão 3D, acrílico de 2 mm cortado a laser (tampa da IHM), suporte da bomba em borracha e fixadores M3/M4 de aço. Rack de 1.220 × 720 × 800 mm e esteira de 466 × 71 × 87,7 mm.
               </p>
             </article>
           </div>
@@ -401,7 +401,7 @@
               <div class="flex flex-col gap-1">
                 <span class="font-mono text-label-sm text-crimson-dark">ETAPA 01</span>
                 <h3 class="font-title text-title-md text-deep-black">Planejamento</h3>
-                <p class="font-body text-body-md text-slate-ink">Definição de requisitos, carga útil e cronograma.</p>
+                <p class="font-body text-body-md text-slate-ink">Levantamento bibliográfico, definição do escopo da célula e divisão das frentes de trabalho.</p>
               </div>
             </article>
 
@@ -413,7 +413,7 @@
               <div class="flex flex-col gap-1">
                 <span class="font-mono text-label-sm text-crimson-dark">ETAPA 02</span>
                 <h3 class="font-title text-title-md text-deep-black">Modelagem 3D</h3>
-                <p class="font-body text-body-md text-slate-ink">Projeto CAD paramétrico e validação de interferências.</p>
+                <p class="font-body text-body-md text-slate-ink">Peças, esteira, rack e IHM modeladas no SolidWorks, com montagem virtual e checagem de interferências.</p>
               </div>
             </article>
 
@@ -424,8 +424,8 @@
               </div>
               <div class="flex flex-col gap-1">
                 <span class="font-mono text-label-sm text-crimson-dark">ETAPA 03</span>
-                <h3 class="font-title text-title-md text-deep-black">Desenvolvimento das Peças</h3>
-                <p class="font-body text-body-md text-slate-ink">Detalhamento de tolerâncias, encaixes e furação.</p>
+                <h3 class="font-title text-title-md text-deep-black">Desenhos Técnicos</h3>
+                <p class="font-body text-body-md text-slate-ink">17 desenhos técnicos com dimensões, material e tolerância geral conforme NBR ISO 2768-f.</p>
               </div>
             </article>
 
@@ -437,7 +437,7 @@
               <div class="flex flex-col gap-1">
                 <span class="font-mono text-label-sm text-crimson-dark">ETAPA 04</span>
                 <h3 class="font-title text-title-md text-deep-black">Fabricação</h3>
-                <p class="font-body text-body-md text-slate-ink">Impressão 3D, corte a laser e usinagem de suportes.</p>
+                <p class="font-body text-body-md text-slate-ink">Impressão 3D em PLA e corte a laser do acrílico da IHM. A tampa da IHM exigiu 4 cortes para 1 peça boa (OEE de 25%).</p>
               </div>
             </article>
 
@@ -449,7 +449,7 @@
               <div class="flex flex-col gap-1">
                 <span class="font-mono text-label-sm text-crimson-dark">ETAPA 05</span>
                 <h3 class="font-title text-title-md text-deep-black">Montagem</h3>
-                <p class="font-body text-body-md text-slate-ink">Integração mecânica, rolamentos e chicote elétrico.</p>
+                <p class="font-body text-body-md text-slate-ink">Montagem pelo manual MakerQuest Mark1, com a ventosa no lugar da garra: 81 min nas etapas cronometradas.</p>
               </div>
             </article>
 
@@ -461,7 +461,7 @@
               <div class="flex flex-col gap-1">
                 <span class="font-mono text-label-sm text-crimson-dark">ETAPA 06</span>
                 <h3 class="font-title text-title-md text-deep-black">Programação</h3>
-                <p class="font-body text-body-md text-slate-ink">Firmware de controle, rotinas de movimento e interface.</p>
+                <p class="font-body text-body-md text-slate-ink">Código em C++ para os ESP32, telas da IHM no Nextion Editor e comunicação sem fio ESP-NOW.</p>
               </div>
             </article>
 
@@ -473,7 +473,7 @@
               <div class="flex flex-col gap-1">
                 <span class="font-mono text-label-sm text-crimson-dark">ETAPA 07</span>
                 <h3 class="font-title text-title-md text-deep-black">Testes e Ajustes</h3>
-                <p class="font-body text-body-md text-slate-ink">Calibração angular, repetibilidade e carga real.</p>
+                <p class="font-body text-body-md text-slate-ink">HOME, comando dos servos, bombas, ventosas, ESP-NOW e sensor FC-51 aprovados nos testes de funcionamento.</p>
               </div>
             </article>
 
@@ -486,7 +486,7 @@
               <div class="flex flex-col gap-1">
                 <span class="font-mono text-label-sm text-pure-white/90">ETAPA 08 // ENTREGA</span>
                 <h3 class="font-title text-title-md text-pure-white">Resultado Final</h3>
-                <p class="font-body text-body-md text-pure-white/90">Protótipo validado em operação contínua no SENAI.</p>
+                <p class="font-body text-body-md text-pure-white/90">Célula funcional e integrada. A animação do gêmeo digital e o dashboard seguem em desenvolvimento.</p>
               </div>
             </article>
           </div>
@@ -508,7 +508,7 @@
               <span class="font-mono text-label-sm text-crimson-glow">ENGENHARIA VIRTUAL</span>
               <h3 class="font-headline text-headline-md text-pure-white">Modelagem &amp; Simulação</h3>
               <p class="font-body text-body-md text-metallic-gray">
-                Antes da fabricação de qualquer componente, cada junta e elo foi validado em ambiente CAD 3D para prevenir colisões e otimizar a distribuição de massa.
+                Antes da fabricação, cada peça foi montada virtualmente no SolidWorks para conferir encaixes e interferências. A cena da célula foi levada ao OpenSpace 3D como gêmeo digital.
               </p>
             </article>
 
@@ -516,7 +516,7 @@
               <span class="font-mono text-label-sm text-crimson-glow">FABRICAÇÃO INTELIGENTE</span>
               <h3 class="font-headline text-headline-md text-pure-white">Prototipagem &amp; Automação</h3>
               <p class="font-body text-body-md text-metallic-gray">
-                Conversão direta dos modelos digitais em peças físicas via impressão 3D e manufatura CNC, integrando o hardware à lógica de automação industrial.
+                Os modelos digitais viraram peças físicas por impressão 3D em PLA e corte a laser em acrílico, integradas a servos, bombas de vácuo e ESP32.
               </p>
             </article>
           </div>
@@ -644,13 +644,13 @@
         </div>
       </section>
 
-      <!-- 08 // Nossa Equipe & Instituição (Fundo Escuro - 4 Cartões Editáveis) -->
+      <!-- 08 // Equipe & Instituição (Fundo Escuro) -->
       <section id="equipe" class="bg-deep-black blueprint-dark py-20 lg:py-24 px-6 border-b border-hairline-dark">
         <div class="max-w-7xl mx-auto flex flex-col gap-10">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="flex flex-col gap-2">
-              <span class="font-mono text-label-sm text-crimson-glow uppercase tracking-widest">08 // NOSSA EQUIPE &amp; INSTITUIÇÃO</span>
-              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-pure-white">Autores do Projeto</h2>
+              <span class="font-mono text-label-sm text-crimson-glow uppercase tracking-widest">08 // EQUIPE &amp; INSTITUIÇÃO</span>
+              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-pure-white">Equipe SEDUC-MANUF</h2>
             </div>
             <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-graphite border border-industrial-red/50">
               <span class="w-2.5 h-2.5 rounded-full bg-industrial-red"></span>
@@ -658,35 +658,16 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <article class="p-6 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-3">
-              <span class="font-mono text-label-sm text-crimson-glow">INTEGRANTE 01</span>
-              <h3 contenteditable="true" class="font-title text-title-lg text-pure-white p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Nome do Integrante 01</h3>
-              <p contenteditable="true" class="font-body text-body-md text-metallic-gray p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Modelagem 3D &amp; Projeto Mecânico</p>
-            </article>
-
-            <article class="p-6 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-3">
-              <span class="font-mono text-label-sm text-crimson-glow">INTEGRANTE 02</span>
-              <h3 contenteditable="true" class="font-title text-title-lg text-pure-white p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Nome do Integrante 02</h3>
-              <p contenteditable="true" class="font-body text-body-md text-metallic-gray p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Fabricação Aditiva &amp; Montagem</p>
-            </article>
-
-            <article class="p-6 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-3">
-              <span class="font-mono text-label-sm text-crimson-glow">INTEGRANTE 03</span>
-              <h3 contenteditable="true" class="font-title text-title-lg text-pure-white p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Nome do Integrante 03</h3>
-              <p contenteditable="true" class="font-body text-body-md text-metallic-gray p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Eletrônica &amp; Acionamentos</p>
-            </article>
-
-            <article class="p-6 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-3">
-              <span class="font-mono text-label-sm text-crimson-glow">INTEGRANTE 04</span>
-              <h3 contenteditable="true" class="font-title text-title-lg text-pure-white p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Nome do Integrante 04</h3>
-              <p contenteditable="true" class="font-body text-body-md text-metallic-gray p-1.5 rounded border border-transparent focus:border-industrial-red focus:outline-none">Programação &amp; Controle</p>
-            </article>
-          </div>
+          <article class="p-7 rounded-xl bg-graphite border border-hairline-dark flex flex-col gap-3 max-w-3xl">
+            <span class="font-mono text-label-sm text-crimson-glow">AUTORIA</span>
+            <p class="font-body text-body-lg text-metallic-gray text-pretty">
+              Projeto desenvolvido pela equipe SEDUC-MANUF, da turma de Manufatura Digital da Escola SENAI Suíço-Brasileira “Paulo Ernesto Tolle”, em São Paulo, como Trabalho de Conclusão de Curso em 2026.
+            </p>
+          </article>
         </div>
       </section>
 
-      <!-- 09 // Resultado e Conclusão (Fundo Claro - 3 Cartões Editáveis) -->
+      <!-- 09 // Resultado e Conclusão (Fundo Claro) -->
       <section class="bg-ice-white text-deep-black blueprint-light py-20 lg:py-24 px-6">
         <div class="max-w-7xl mx-auto flex flex-col gap-10">
           <div class="flex flex-col gap-2 max-w-2xl">
@@ -698,24 +679,24 @@
             <article class="p-7 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-3">
               <span class="font-mono text-label-sm text-crimson-dark">09.A // COMPETÊNCIAS</span>
               <h3 class="font-headline text-headline-md text-deep-black">Domínio Prático</h3>
-              <p contenteditable="true" class="font-body text-body-md text-slate-ink p-2 rounded border border-transparent focus:border-industrial-red focus:outline-none">
-                [Editar: Síntese do domínio adquirido em CAD, manufatura aditiva, eletrônica de potência e lógica de controle.]
+              <p class="font-body text-body-md text-slate-ink p-2 rounded border border-transparent">
+                Modelagem e desenhos técnicos no SolidWorks, impressão 3D e corte a laser, programação de ESP32 em C++, IHM Nextion, comunicação ESP-NOW e gêmeo digital no OpenSpace 3D.
               </p>
             </article>
 
             <article class="p-7 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-3">
               <span class="font-mono text-label-sm text-crimson-dark">09.B // ENGENHARIA</span>
               <h3 class="font-headline text-headline-md text-deep-black">Superação Técnica</h3>
-              <p contenteditable="true" class="font-body text-body-md text-slate-ink p-2 rounded border border-transparent focus:border-industrial-red focus:outline-none">
-                [Editar: Principais desafios mecânicos e de calibração superados durante a montagem e os testes do protótipo.]
+              <p class="font-body text-body-md text-slate-ink p-2 rounded border border-transparent">
+                O código dos ESP32 levou mais de uma semana, com a perda de uma versão e mau contato entre o ESP32 e os servos. No gêmeo digital, o desafio foi calcular os quadros da animação dos braços.
               </p>
             </article>
 
             <article class="p-7 rounded-xl bg-pure-white border border-hairline-light flex flex-col gap-3">
               <span class="font-mono text-label-sm text-crimson-dark">09.C // EVOLUÇÃO</span>
               <h3 class="font-headline text-headline-md text-deep-black">Melhorias Futuras</h3>
-              <p contenteditable="true" class="font-body text-body-md text-slate-ink p-2 rounded border border-transparent focus:border-industrial-red focus:outline-none">
-                [Editar: Visão computacional, controle remoto via rede industrial e novas ferramentas intercambiáveis.]
+              <p class="font-body text-body-md text-slate-ink p-2 rounded border border-transparent">
+                Concluir a animação dos braços e o dashboard, incluir visão computacional, usar servos com realimentação de posição, publicar os dados via MQTT e integrar a célula a um CLP.
               </p>
             </article>
           </div>
@@ -732,8 +713,8 @@
             <span class="px-2.5 py-1 rounded bg-industrial-red text-pure-white font-display text-label-lg">SENAI</span>
             <span class="font-title text-title-md text-pure-white">Manufatura Digital</span>
           </div>
-          <p contenteditable="true" class="font-body text-body-md text-metallic-gray p-1 rounded border border-transparent focus:border-industrial-red focus:outline-none">
-            Turma de Manufatura Digital • Equipe [Editar Identificação da Equipe] • 2026
+          <p class="font-body text-body-md text-metallic-gray p-1 rounded border border-transparent">
+            Turma de Manufatura Digital • Equipe SEDUC-MANUF • 2026
           </p>
         </div>
 
