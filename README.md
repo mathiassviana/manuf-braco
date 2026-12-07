@@ -148,22 +148,22 @@ Enquanto um arquivo não existir, o site mostra no lugar um quadro "Imagem pende
 | `galeria-modelagem-3d.jpg` | Galeria: Modelagem 3D |
 | `galeria-pecas-fabricadas.jpg` | Galeria: Peças Fabricadas |
 | `galeria-montagem.jpg` | Galeria: Processo de Montagem |
-| `galeria-circuitos.jpg` | Galeria: Circuitos e Componentes |
+| `galeria-circuitos.jpg` | Galeria: Circuitos e Componentes (foto do painel eletrônico) |
 | `galeria-testes-movimentacao.jpg` | Galeria: Testes de Movimentação |
-| `galeria-braco-finalizado.jpg` | Galeria: Braço Robótico Finalizado |
+| `galeria-braco-finalizado.jpg` | Galeria: Braço Robótico Finalizado (foto do braço em bancada) |
 | `aplicacao-linhas-producao.jpg` | Aplicações: Linhas de Produção |
 | `aplicacao-montagem.jpg` | Aplicações: Montagem de Componentes |
 | `aplicacao-separacao.jpg` | Aplicações: Separação e Movimentação |
 | `aplicacao-inspecao.jpg` | Aplicações: Inspeção Industrial |
 | `aplicacao-automacao.jpg` | Aplicações: Automação de Processos |
 | `etapa-01-planejamento.jpg` | Linha do Tempo, Etapa 01: célula com esteira e 3 braços (TCC, Fig. 2) |
-| `etapa-02-modelagem-3d.jpg` | Linha do Tempo, Etapa 02: modelo CAD do braço (TCC, Fig. 1) |
+| `etapa-02-modelagem-3d.jpg` | Linha do Tempo, Etapa 02: foto do esboço no SolidWorks (apresentação) |
 | `etapa-03-desenhos-tecnicos.jpg` | Linha do Tempo, Etapa 03: desenho técnico do braço articulado (TCC, cap. 7) |
-| `etapa-04-fabricacao.jpg` | Linha do Tempo, Etapa 04: caixa da IHM explodida (TCC, Fig. 14) |
+| `etapa-04-fabricacao.jpg` | Linha do Tempo, Etapa 04: foto da impressão 3D (apresentação) |
 | `etapa-05-montagem.jpg` | Linha do Tempo, Etapa 05: vista numerada dos conjuntos (TCC, Fig. 4) |
-| `etapa-06-programacao.jpg` | Linha do Tempo, Etapa 06: ligações no ESP32 (TCC, Fig. 16) |
+| `etapa-06-programacao.jpg` | Linha do Tempo, Etapa 06: foto da programação (apresentação) |
 | `etapa-07-testes.jpg` | Linha do Tempo, Etapa 07: simulação de movimento (TCC, Fig. 19) |
-| `etapa-08-resultado.jpg` | Linha do Tempo, Etapa 08: gêmeo digital (TCC, Fig. 20) |
+| `etapa-08-resultado.jpg` | Linha do Tempo, Etapa 08: foto do braço na célula (apresentação) |
 
 Para usar outro nome ou formato (`.png`, `.webp`), altere o `src` correspondente em `public/index.html`.
 
